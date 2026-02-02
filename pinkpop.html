@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Pop!</title>
+
+    <style>
+        body {
+            background: #ffe6f2;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        .title {
+            font-size: 48px;
+            margin-top: 10px;
+            color: #ff3f9e;
+            font-weight: 700;
+            text-shadow: 0 0 10px white;
+        }
+
+        .info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 10px;
+        }
+
+        .score, .timer {
+            font-size: 28px;
+            color: #c21875;
+            font-weight: 600;
+        }
+
+        /* 📌 RECTÁNGULO ROSITA DEL JUEGO */
+        #game {
+            position: relative;
+            width: 90vw;
+            height: 75vh;
+            margin: auto;
+            margin-top: 15px;
+            background: #ffd9ec;
+            border: 4px solid #ff8dc7;
+            border-radius: 25px;
+            box-shadow: 0 0 25px rgba(255, 120, 200, 0.4);
+            overflow: hidden;
+        }
+
+        /* 🌸 BURBUJAS */
+         .bubble {
+         position: absolute;
+         width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        cursor: pointer;
+
+        background: radial-gradient(circle at 30% 30%, 
+        #ffffff 0%, 
+        #ff80d4 35%,   /* más brillante */
+        #ff1fad 65%,   /* fucsia vivo */
+        #e6008c 100%   /* fucsia fuerte para el borde */
+    );
+
+    box-shadow: 0 0 30px rgba(255, 0, 140, 0.7);
+    animation: fall 2s linear forwards;
+}
+
+        @keyframes fall {
+            0% { transform: translateY(-100px); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* +1 animación */
+        .plus {
+            position: absolute;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff007f;
+            pointer-events: none;
+            animation: rise 1s ease-out forwards;
+        }
+
+        @keyframes rise {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-40px); }
+        }
+
+        /* Pantalla final */
+        .endScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 34px;
+        }
+
+        .endScreen button {
+            margin-top: 20px;
+            padding: 12px 28px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #ff4da6;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="title">🎀 Pink Pop! 🎀</h1>
+
+    <div class="info">
+        <h2 class="score">Puntos: <span id="score">0</span></h2>
+        <h2 class="timer">Tiempo: <span id="time">60</span>s</h2>
+    </div>
+
+    <div id="game"></div>
+
+    <script>
+        const game = document.getElementById("game");
+        const scoreDisplay = document.getElementById("score");
+        const timeDisplay = document.getElementById("time");
+
+        let score = 0;
+        let time = 60;
+
+        /* 🌧️ Lluvia de burbujas */
+        const bubbleInterval = setInterval(createBubble, 220);
+
+        /* ⏳ Temporizador */
+        const timer = setInterval(() => {
+            time--;
+            timeDisplay.textContent = time;
+
+            if (time <= 0) {
+                clearInterval(timer);
+                clearInterval(bubbleInterval);
+                endGame();
+            }
+        }, 1000);
+
+        /* Crear burbuja */
+        function createBubble() {
+            const bubble = document.createElement("div");
+            bubble.classList.add("bubble");
+
+            const maxX = game.clientWidth - 80;
+            bubble.style.left = Math.random() * maxX + "px";
+
+            /* Clic válido para laptop y celular */
+            bubble.addEventListener("pointerdown", (e) => {
+                score++;
+                scoreDisplay.textContent = score;
+
+                /* +1 centrado exactamente en la burbuja */
+                const plus = document.createElement("div");
+                plus.classList.add("plus");
+                plus.textContent = "+1";
+
+                // posición exacta donde está la burbuja
+                const rect = bubble.getBoundingClientRect();
+                plus.style.left = rect.left + 30 + "px";
+                plus.style.top = rect.top + 20 + "px";
+
+                document.body.appendChild(plus);
+                setTimeout(() => plus.remove(), 900);
+
+                bubble.remove();
+            });
+
+            setTimeout(() => bubble.remove(), 2000);
+
+            game.appendChild(bubble);
+        }
+
+        /* Pantalla final */
+        function endGame() {
+            const end = document.createElement("div");
+            end.classList.add("endScreen");
+
+            end.innerHTML = `
+                <p>🎉 ¡Tiempo terminado! 🎉</p>
+                <p>Puntaje final: <strong>${score}</strong></p>
+                <button onclick="location.reload()">Reintentar</button>
+            `;
+            document.body.appendChild(end);
+        }
+    </script>
+
+</body>
+</html>
