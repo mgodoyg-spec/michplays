@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta nameviewport="width=device-width, initial-scale=1.0">
+    <title>Carta para Iván</title>
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffe6ef;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .contenedor {
+            padding: 30px 20px;
+        }
+
+        .titulo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            color: #c7527b;
+            margin-bottom: 25px;
+            padding: 0 10px;
+            font-weight: 500;
+        }
+
+        .sobre-cerrado {
+            width: 180px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: .5s ease;
+            animation: sway 2s infinite ease-in-out;
+        }
+
+        @keyframes sway {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .desaparecer {
+            animation: fadeZoomOut .7s forwards;
+        }
+
+        @keyframes fadeZoomOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.2); }
+        }
+
+        .carta {
+            display: none;
+            background: white;
+            width: 80%;
+            max-width: 330px;
+            margin: -20px auto 0;
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: .7s ease;
+            position: relative;
+            z-index: 10;
+            border: 3px dashed #ff9dbc;
+        }
+
+        .carta::before,
+        .carta::after {
+            content: "💗 💗 💗 💗 💗 💗 💗";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #ff9dbc;
+            background: white;
+            padding: 0 6px;
+        }
+
+        .carta::before { top: -12px; }
+        .carta::after { bottom: -12px; }
+
+        .mostrarCarta {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0px) !important;
+        }
+
+        .botones {
+            margin-top: 20px;
+            display: none;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #btnSi {
+            background: #ff8fb8;
+            color: white;
+        }
+
+        #btnNo {
+            background: #ffe1ec;
+            color: #444;
+        }
+
+        .mensajeNo {
+            font-size: 14px;
+            color: #c7527b;
+            opacity: .9;
+            margin-top: -5px;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        /* ❤️ CORAZONES FLOTANTES ❤️ */
+        .corazon {
+            position: fixed;
+            font-size: 22px;
+            animation: flotar 3s linear forwards;
+            z-index: 9999;
+            opacity: 0.8;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-90vh) scale(1.8);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="titulo">
+        Estimado Iván Jareb Contreras Micolta,<br>
+        le ha llegado una carta.
+    </div>
+
+    <img src="https://png.pngtree.com/png-clipart/20220117/original/pngtree-envelope-love-letter-cute-icon-png-image_7121118.png"
+         class="sobre-cerrado" id="sobreCerrado">
+
+    <div class="carta" id="carta">
+        <p style="font-family:'Great Vibes', cursive; font-size:32px; color:#c7527b; margin-top:0;">
+            Mi negro… 💗
+        </p>
+
+        <p style="font-size:16px; color:#444;">
+            Quiero que sepas que te amo muchísimo.  
+            Gracias por cada momento, por cada risa,  
+            por lo bonito que haces mis días.  
+            Todo contigo se siente diferente…  
+            se siente especial. 💞
+        </p>
+
+        <p style="margin-top:15px; font-size:17px;">¿Quieres ser mi Valentín? 😳💘</p>
+
+        <p class="mensajeNo">No me podrás decir que no 😌💗</p>
+    </div>
+
+    <div class="botones" id="botones">
+        <button id="btnSi">Sí 💗</button>
+        <button id="btnNo">No 😭</button>
+    </div>
+</div>
+
+<script>
+    const sobreCerrado = document.getElementById("sobreCerrado");
+    const carta = document.getElementById("carta");
+    const botones = document.getElementById("botones");
+    const btnNo = document.getElementById("btnNo");
+    const btnSi = document.getElementById("btnSi");
+
+    sobreCerrado.addEventListener("click", () => {
+        sobreCerrado.classList.add("desaparecer");
+
+        setTimeout(() => {
+            sobreCerrado.style.display = "none";
+            carta.classList.add("mostrarCarta");
+            botones.style.display = "flex";
+        }, 600);
+    });
+
+    btnNo.addEventListener("click", () => {
+        btnNo.style.display = "none";
+        btnSi.style.transform = "scale(1.2)";
+    });
+
+    btnSi.addEventListener("click", () => {
+        lanzarCorazones();
+        btnSi.textContent = "¡Sabía que dirías que sí! 💕";
+    });
+
+    /* ❤️ CORAZONES FLOTANDO ❤️ */
+    function lanzarCorazones() {
+        const corazones = ["💗","💕","💓","💞","💖","💝"];
+
+        for (let i = 0; i < 40; i++) {
+            let c = document.createElement("div");
+            c.classList.add("corazon");
+
+            c.innerHTML = corazones[Math.floor(Math.random()*corazones.length)];
+
+            c.style.left = (Math.random()*100) + "vw";
+            c.style.bottom = "0px";
+
+            c.style.fontSize = (18 + Math.random()*15) + "px";
+
+            document.body.appendChild(c);
+
+            setTimeout(() => c.remove(), 3000);
+        }
+    }
+</script>
+
+</body>
+</html>
+
